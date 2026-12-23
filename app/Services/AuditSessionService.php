@@ -110,7 +110,8 @@ class AuditSessionService
             $this->telegramMonitoringService->sendAlert(
                 $alertTitle,
                 'EVENTO',
-                $metrics
+                $metrics,
+                $data['channel'] ?? null
             );
         }
 

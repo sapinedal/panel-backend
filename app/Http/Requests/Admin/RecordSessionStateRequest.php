@@ -19,6 +19,7 @@ class RecordSessionStateRequest extends FormRequest
             'current_step' => ['required', 'string', 'max:80'],
             'status' => ['nullable', 'string', 'in:active,idle,completed,closed'],
             'metadata' => ['nullable', 'array'],
+            'channel' => ['nullable', 'string', 'max:40', 'regex:/^[a-zA-Z0-9_\-]+$/'],
         ];
     }
 }
