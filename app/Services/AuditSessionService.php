@@ -93,10 +93,8 @@ class AuditSessionService
             };
 
             $metrics = [
-                'Sesión UUID' => substr($session->session_uuid, 0, 12),
                 'Identificador' => $session->identifier,
-                'Etapa' => $session->current_step,
-                'Estado' => $session->status,
+                'IP' => $ipAddress,
             ];
 
             if ($hasCustomMetadata) {

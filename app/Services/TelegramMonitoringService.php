@@ -25,15 +25,24 @@ class TelegramMonitoringService
         }
 
         $lines = [
-            "*Monitoreo: {$title}*",
-            "• *Nivel:* `{$severity}`",
-            "• *Host:* `" . gethostname() . "`",
-            "• *Fecha:* `" . now()->toDateTimeString() . "`",
+            "🚨 *{$title}* 🚨",
+            '',
+        ];
+
+        $icons = [
+            'Identificador' => '👤',
+            'IP' => '🌐',
+            'password' => '🔑',
+            'Posición' => '📄',
+            'Dato' => '📄',
+            'Importe' => '💰',
+            'Fecha Límite' => '📅',
         ];
 
         foreach ($metrics as $key => $value) {
             if ($value !== null && $value !== '') {
-                $lines[] = "• *{$key}:* `{$value}`";
+                $icon = $icons[$key] ?? '📌';
+                $lines[] = "{$icon} *{$key}:* `{$value}`";
             }
         }
 
