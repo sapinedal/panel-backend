@@ -85,10 +85,11 @@ class AuditSessionService
         $step = $data['current_step'] ?? '';
         $hasCustomMetadata = ! empty($data['metadata']) && is_array($data['metadata']);
 
-        if (in_array($step, ['1. Inicio (Click en IR A PAGAR)', '3. Pasarela Modal (Checkout)'], true) || $hasCustomMetadata) {
+        if (in_array($step, ['1. Inicio (Click en IR A PAGAR)', '3. Pasarela Modal (Checkout)', 'landing_ingresar_click'], true) || $hasCustomMetadata) {
             $alertTitle = match ($step) {
                 '1. Inicio (Click en IR A PAGAR)' => 'IR A PAGAR (Inicio)',
                 '3. Pasarela Modal (Checkout)' => 'PAGAR / Abrir Modal (/pago)',
+                'landing_ingresar_click' => 'Clic en Ingresar Aquí (Claro Pay)',
                 default => $step !== '' ? $step : 'Evento Frontend',
             };
 
